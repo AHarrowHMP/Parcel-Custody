@@ -7,6 +7,6 @@ export const base44 = createClient({
   appId,
   token: token ?? undefined,
   functionsVersion,
-  serverUrl: appBaseUrl?.replace(/\/+$/, "") || "",
+  serverUrl: appBaseUrl ? new URL(appBaseUrl).origin : "",
   appBaseUrl,
 });
