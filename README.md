@@ -8,7 +8,7 @@ The `Deploy GitHub Pages` workflow builds the client-side app and publishes it t
 Add these repository variables under **Settings → Secrets and variables → Actions → Variables**:
 
 - `VITE_BASE44_APP_ID` — the Base44 application ID (required).
-- `VITE_BASE44_APP_BASE_URL` — the Base44 backend URL used by the static app (required).
+- `VITE_BASE44_APP_BASE_URL` — the Base44 app URL, including its `/apps/<app-id>` path (required).
 - `VITE_BASE44_FUNCTIONS_VERSION` — optional Base44 functions version.
 - `PAGES_BASE_PATH` — optional site path; defaults to `/Parcel-Custody/` for the project Pages URL. Use `/` for a custom domain.
 
