@@ -1,0 +1,89 @@
+{
+  "name": "CollectionRecord",
+  "type": "object",
+  "properties": {
+    "parcel_id": {
+      "type": "string"
+    },
+    "parcel_reference": {
+      "type": "string"
+    },
+    "collector_name": {
+      "type": "string"
+    },
+    "collector_type": {
+      "type": "string",
+      "enum": [
+        "Recipient",
+        "Authorised representative"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ]
+    },
+    "collected_by": {
+      "type": "string"
+    },
+    "collected_by_email": {
+      "type": "string"
+    },
+    "collected_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "confirmation": {
+      "type": "string",
+      "description": "Typed confirmation or signature reference"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "parcel_id",
+    "collector_name",
+    "collected_by",
+    "collected_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

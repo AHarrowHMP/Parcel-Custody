@@ -1,0 +1,51 @@
+{
+  "name": "PrisonSettings",
+  "type": "object",
+  "properties": {
+    "prison_name": {
+      "type": "string",
+      "description": "Establishment name shown in the app header and on records"
+    },
+    "prison_code": {
+      "type": "string",
+      "description": "Short code used when a parcel reference is generated"
+    },
+    "governor_name": {
+      "type": "string",
+      "description": "Governor or head of establishment"
+    },
+    "local_rules": {
+      "type": "string",
+      "description": "Establishment parcel rules shown to all staff"
+    },
+    "search_checks": {
+      "type": "object",
+      "description": "Search checklist as a map of check key to the wording staff see"
+    },
+    "updated_by": {
+      "type": "string",
+      "description": "Manager who last changed the establishment settings"
+    }
+  },
+  "required": [
+    "prison_name"
+  ],
+  "rls": {
+    "read": {},
+    "create": {
+      "user_condition": {
+        "data.staff_role": "Manager"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "data.staff_role": "Manager"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "data.staff_role": "Manager"
+      }
+    }
+  }
+}

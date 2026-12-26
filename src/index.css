@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 5%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+    --primary: 212 72% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 0 0% 5%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 210 25% 95%;
+    --accent-foreground: 0 0% 5%;
+    --destructive: 8 75% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 78%;
+    --input: 0 0% 78%;
+    --ring: 52 100% 50%;
+    --chart-1: 212 72% 42%;
+    --chart-2: 154 100% 22%;
+    --chart-3: 8 75% 47%;
+    --chart-4: 174 61% 39%;
+    --chart-5: 0 0% 45%;
+    --radius: 2px;
+    --font-heading: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-display: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 83%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid #ffdd00;
+    outline-offset: 0;
+  }
+}
+
+@layer components {
+  .app-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .panel {
+    @apply border border-gov-grey bg-white;
+  }
+
+  .gov-link {
+    @apply text-gov-blue underline decoration-1 underline-offset-2 hover:text-gov-dark-blue hover:decoration-2;
+  }
+
+  .field-label {
+    @apply mb-1 block text-[15px] font-bold text-gov-black;
+  }
+
+  .field-hint {
+    @apply mb-1 block text-sm text-gov-mid-grey;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-left text-[15px];
+  }
+
+  .data-table thead th {
+    @apply border-b-2 border-gov-black bg-gov-light-grey px-3 py-2.5 text-[13px] font-bold uppercase tracking-wide text-gov-black;
+  }
+
+  .data-table tbody td {
+    @apply border-b border-gov-grey px-3 py-3 align-top text-gov-black;
+  }
+
+  .data-table tbody tr:hover {
+    @apply bg-[#f8f8f7];
+  }
+}
+
+/* GOV.UK style controls (outside layers so they win over utility defaults) */
+.btn-gov {
+  background-color: #00703c;
+  color: #ffffff;
+  border-radius: 0;
+  box-shadow: 0 2px 0 #002d18;
+}
+.btn-gov:hover {
+  background-color: #005a30;
+}
+.btn-gov:disabled {
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: #f3f2f1;
+  color: #0b0c0c;
+  border-radius: 0;
+  box-shadow: 0 2px 0 #929191;
+}
+.btn-secondary:hover {
+  background-color: #e6e5e4;
+}

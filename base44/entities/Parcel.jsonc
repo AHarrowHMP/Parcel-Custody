@@ -1,0 +1,148 @@
+{
+  "name": "Parcel",
+  "type": "object",
+  "properties": {
+    "reference": {
+      "type": "string",
+      "description": "Scanned label barcode or manually entered parcel reference"
+    },
+    "recipient_name": {
+      "type": "string",
+      "description": "Name of the prisoner the parcel is addressed to"
+    },
+    "prisoner_number": {
+      "type": "string",
+      "description": "Prison number of the recipient"
+    },
+    "sender": {
+      "type": "string",
+      "description": "Who sent the parcel"
+    },
+    "parcel_type": {
+      "type": "string",
+      "enum": [
+        "Letter",
+        "Small parcel",
+        "Large parcel",
+        "Food parcel",
+        "Clothing",
+        "Books and media",
+        "Other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "pink",
+        "yellow",
+        "green",
+        "gray",
+        "gray"
+      ]
+    },
+    "arrival_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Automatic date and time the parcel was accepted"
+    },
+    "accepted_by": {
+      "type": "string",
+      "description": "Staff member who accepted the parcel"
+    },
+    "accepted_by_email": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Accepted",
+        "Awaiting Search",
+        "Searched",
+        "Held for Review",
+        "Ready to Collect",
+        "Collected",
+        "Refused"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "green",
+        "red",
+        "purple",
+        "gray",
+        "gray"
+      ],
+      "default": "Accepted"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Reception notes recorded at intake"
+    },
+    "search_outcome": {
+      "type": "string",
+      "enum": [
+        "",
+        "Passed",
+        "Exceptions found",
+        "Refused"
+      ]
+    },
+    "collection_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "reference",
+    "recipient_name",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
