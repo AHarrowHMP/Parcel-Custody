@@ -52,7 +52,7 @@ function SettingsPage() {
       </h1>
       <p className="mt-2 max-w-2xl text-[17px] text-gov-mid-grey">
         The prison dashboard: change the establishment name and code, the rules staff work to, the
-        search checklist and every member&apos;s access level.
+        search checklist. Staff access levels are managed in the server-hosted Base44 app.
       </p>
 
       {record === undefined ? (

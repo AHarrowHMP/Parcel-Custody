@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MfaFlow } from "@/components/auth/MfaFlow";
 import { CodeField, MfaScreen, useAppInfo, useCooldown } from "@/components/auth/MfaParts";
-import { getAppParams } from "@/lib/app-params";
+import { getAppParams, getBase44ApiUrl } from "@/lib/app-params";
 import { loginWithMfa } from "@/lib/authMfa";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -32,7 +32,7 @@ function formatWait(seconds) {
 async function post(path, body) {
   const { appId } = getAppParams();
   if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/${path}`, {
+  const response = await fetch(getBase44ApiUrl(`/api/apps/${appId}/${path}`), {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json" },

@@ -12,7 +12,7 @@ import { REGEXP_ONLY_DIGITS } from "input-otp";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { getAppParams } from "@/lib/app-params";
+import { getAppParams, getBase44ApiUrl } from "@/lib/app-params";
 import { passwordErrorMessage, passwordRules, UNMET_POLICY_MESSAGE } from "@/lib/passwordPolicy";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -20,7 +20,7 @@ import { safeReturnTo } from "@/lib/authReturnTo";
 async function submitAccessRequest(confirmationToken) {
   const { appId } = getAppParams();
   if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/access-requests`, {
+  const response = await fetch(getBase44ApiUrl(`/api/apps/${appId}/access-requests`), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ confirmation_token: confirmationToken }),
