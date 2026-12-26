@@ -7,7 +7,7 @@ import { GoogleIcon } from "@/components/auth/GoogleIcon";
 import { MfaFlow } from "@/components/auth/MfaFlow";
 import { MfaManage } from "@/components/auth/MfaManage";
 import { MfaHeader, MfaNotice, MfaScreen, useAppInfo } from "@/components/auth/MfaParts";
-import { getAppParams } from "@/lib/app-params";
+import { getAppParams, getBase44ApiUrl } from "@/lib/app-params";
 import { MfaError, finishSignIn, resumeMfa, signInToManageMfa, signInWithProvider } from "@/lib/authMfaFlow";
 import { safeReturnTo } from "@/lib/authReturnTo";
 
@@ -22,7 +22,7 @@ const PROVIDERS = [
 async function post(path, body) {
   const { appId } = getAppParams();
   if (!/^[a-f0-9]{24}$/i.test(appId)) throw new Error("Invalid app ID");
-  const response = await fetch(`/api/apps/${appId}/${path}`, {
+  const response = await fetch(getBase44ApiUrl(`/api/apps/${appId}/${path}`), {
     method: "POST",
     credentials: "include",
     headers: { "Content-Type": "application/json", "X-App-Mfa-Action": "manage" },

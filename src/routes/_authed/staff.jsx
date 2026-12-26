@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { UserPlus } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -14,8 +13,7 @@ import {
 } from "@/components/ui/select";
 import { useAuth } from "@/lib/AuthContext";
 import { nameFromEmail } from "@/lib/custody";
-import { isManager, isSupervisor, staffRole } from "@/lib/roles";
-import { setStaffRole } from "@/lib/server-fns";
+import { isSupervisor, staffRole } from "@/lib/roles";
 import { formatDate } from "@/lib/parcelStatus";
 
 export const Route = createFileRoute("/_authed/staff")({
@@ -26,8 +24,6 @@ export const Route = createFileRoute("/_authed/staff")({
 function StaffPage() {
   const { user, isLoadingAuth } = useAuth();
   const supervisor = isSupervisor(user);
-  const manager = isManager(user);
-  const changeAccess = useServerFn(setStaffRole);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState("");
@@ -76,14 +72,6 @@ function StaffPage() {
     }
   };
 
-  const changeRole = async (id, nextRole) => {
-    setError("");
-    setMessage("");
-    const result = await changeAccess({ data: { userId: id, staffRole: nextRole } });
-    if (!result?.ok) setError(result?.error || "The access level could not be changed.");
-    await load();
-  };
-
   if (!isLoadingAuth && !supervisor) {
     return (
       <div className="app-container py-8">
@@ -107,6 +95,9 @@ function StaffPage() {
         Invite staff to Parcel Custody and set whether they work parcels, supervise the establishment
         or manage the prison settings. Names are taken from the email address, so John.Doe@justice.gov.uk
         appears as Doe, John.
+      </p>
+      <p className="mt-4 border-l-4 border-gov-blue bg-gov-light-grey p-3 text-[15px] text-gov-black">
+        Access levels are read-only on GitHub Pages. Change staff roles in the server-hosted Base44 app.
       </p>
 
       <form onSubmit={invite} className="mt-6 border border-gov-grey bg-gov-light-grey p-4">
@@ -190,7 +181,6 @@ function StaffPage() {
             {!loading &&
               users.map((member) => {
                 const level = staffRole(member);
-                const locked = member.id === user?.id || (level === "Manager" && !manager);
                 return (
                   <tr key={member.id}>
                     <td className="font-semibold">
@@ -203,21 +193,7 @@ function StaffPage() {
                     <td className="hidden text-gov-mid-grey md:table-cell">
                       {formatDate(member.created_date)}
                     </td>
-                    <td>
-                      <select
-                        value={level}
-                        onChange={(event) => changeRole(member.id, event.target.value)}
-                        disabled={locked}
-                        className="h-11 w-full max-w-[190px] rounded-none border-2 border-gov-black bg-white px-2 text-[15px] disabled:border-gov-grey disabled:bg-gov-light-grey disabled:text-gov-mid-grey"
-                        aria-label={`Access level for ${member.email}`}
-                      >
-                        <option value="Staff">Staff</option>
-                        <option value="Supervisor">Supervisor</option>
-                        <option value="Manager" disabled={!manager}>
-                          Manager
-                        </option>
-                      </select>
-                    </td>
+                    <td>{level}</td>
                   </tr>
                 );
               })}

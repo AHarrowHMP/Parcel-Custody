@@ -1,17 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
 import { nameFromEmail } from "@/lib/custody";
 import { staffRole } from "@/lib/roles";
-import { setStaffRole } from "@/lib/server-fns";
 
 export default function StaffRoleList() {
-  const { user } = useAuth();
-  const changeAccess = useServerFn(setStaffRole);
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   const load = useCallback(async () => {
     try {
@@ -26,26 +20,16 @@ export default function StaffRoleList() {
     load();
   }, [load]);
 
-  const change = async (id, value) => {
-    setError("");
-    const result = await changeAccess({ data: { userId: id, staffRole: value } });
-    if (!result?.ok) setError(result?.error || "The access level could not be changed.");
-    await load();
-  };
-
   return (
     <section className="mt-10">
       <h2 className="text-[22px] font-bold text-gov-black">Staff access levels</h2>
       <p className="mt-1 max-w-2xl text-[16px] text-gov-mid-grey">
         Staff work parcels. Supervisors can also correct records, override a status and see reports.
-        Managers can additionally change everything on this page.
+        Managers can additionally change everything on this page in the server-hosted Base44 app.
       </p>
-
-      {error && (
-        <p className="mt-4 border-l-4 border-gov-red bg-[#fdf3f1] p-3 text-[15px] font-semibold text-gov-black">
-          {error}
-        </p>
-      )}
+      <p className="mt-3 border-l-4 border-gov-blue bg-gov-light-grey p-3 text-[15px] text-gov-black">
+        Access levels are read-only on GitHub Pages. Change staff roles in the server-hosted Base44 app.
+      </p>
 
       <div className="mt-4 overflow-x-auto border border-gov-grey">
         <table className="data-table">
@@ -83,19 +67,7 @@ export default function StaffRoleList() {
                     </span>
                   </td>
                   <td className="hidden text-gov-mid-grey sm:table-cell">{member.email}</td>
-                  <td>
-                    <select
-                      value={staffRole(member)}
-                      onChange={(event) => change(member.id, event.target.value)}
-                      disabled={member.id === user?.id}
-                      className="h-11 w-full max-w-[190px] rounded-none border-2 border-gov-black bg-white px-2 text-[15px] disabled:border-gov-grey disabled:bg-gov-light-grey disabled:text-gov-mid-grey"
-                      aria-label={`Access level for ${member.email}`}
-                    >
-                      <option value="Staff">Staff</option>
-                      <option value="Supervisor">Supervisor</option>
-                      <option value="Manager">Manager</option>
-                    </select>
-                  </td>
+                  <td>{staffRole(member)}</td>
                 </tr>
               ))}
           </tbody>

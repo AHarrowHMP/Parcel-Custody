@@ -1,6 +1,12 @@
 import { getAccessToken } from "@base44/sdk";
 
 const isBrowser = typeof window !== "undefined";
+const appBaseUrl = import.meta.env.VITE_BASE44_APP_BASE_URL;
+const backendOrigin = appBaseUrl ? new URL(appBaseUrl).origin : "";
+
+export function getBase44ApiUrl(path) {
+  return backendOrigin ? new URL(path, backendOrigin).toString() : path;
+}
 
 const isClearAccessTokenRequested = () =>
   isBrowser && new URLSearchParams(window.location.search).get("clear_access_token") === "true";
